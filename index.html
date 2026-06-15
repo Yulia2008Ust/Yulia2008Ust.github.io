@@ -3,60 +3,207 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>АРСГОРА | Бешеный драйв Арсеньев</title>
+    <title>АРСЕНИЙСКИЙ СНЕЖНЫЙ ДРАЙВ | Горнолыжный курорт</title>
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Impact:wght@400;700&family=Roboto:wght@400;700&display=swap');
-        body{font-family:'Roboto',sans-serif;background:#0a0a0a;color:#fff;margin:0;overflow-x:hidden;}
-        .hero{height:100vh;background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.9)),url('https://picsum.photos/id/1015/1920/1080') center/cover;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;}
-        h1{font-family:'Impact',sans-serif;font-size:5.5rem;text-transform:uppercase;letter-spacing:4px;background:linear-gradient(90deg,#00ff9f,#ff00aa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:glow 1.5s infinite alternate;}
-        @keyframes glow{from{text-shadow:0 0 20px #00ff9f;}to{text-shadow:0 0 50px #ff00aa,0 0 80px #00ff9f;}}
-        .btn{padding:18px 50px;font-size:1.6rem;border:4px solid #00ff9f;color:#00ff9f;text-decoration:none;border-radius:50px;transition:.3s;font-weight:bold;}
-        .btn:hover{background:#00ff9f;color:#000;transform:scale(1.15);}
-        section{padding:80px 20px;text-align:center;}
-        .card{background:rgba(255,255,255,0.08);border:3px solid #ff00aa;border-radius:15px;padding:25px;margin:15px;display:inline-block;width:300px;}
-        footer{background:#000;padding:40px;}
+        @import url('https://fonts.googleapis.com/css2?family=Impact&family=Roboto:wght@400;700&display=swap');
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Roboto', sans-serif;
+            color: white;
+            background: linear-gradient(135deg, #0a0a0a, #1a0033);
+            overflow-x: hidden;
+        }
+        .snow {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+        header {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.8)), url('https://source.unsplash.com/random/1920x1080/?skiing,mountains') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            position: relative;
+        }
+        .hero-content {
+            z-index: 2;
+            padding: 2rem;
+        }
+        h1 {
+            font-family: 'Impact', sans-serif;
+            font-size: 5rem;
+            text-transform: uppercase;
+            text-shadow: 0 0 30px #ff00ff, 0 0 60px #00ffff;
+            animation: glow 2s infinite alternate;
+            margin-bottom: 1rem;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 20px #ff00ff; }
+            to { text-shadow: 0 0 60px #00ffff, 0 0 80px #ff00ff; }
+        }
+        .subtitle {
+            font-size: 2rem;
+            margin-bottom: 2rem;
+            text-shadow: 0 0 20px #00ffff;
+        }
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(45deg, #ff00ff, #00ffff);
+            color: white;
+            font-size: 1.5rem;
+            text-decoration: none;
+            border-radius: 50px;
+            margin: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 0 30px #ff00ff;
+        }
+        .btn:hover {
+            transform: scale(1.1) rotate(5deg);
+            box-shadow: 0 0 50px #00ffff;
+        }
+        section {
+            padding: 80px 20px;
+            position: relative;
+            z-index: 2;
+        }
+        .section-title {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            text-transform: uppercase;
+        }
+        .trails {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .trail-card {
+            background: rgba(255,255,255,0.1);
+            padding: 20px;
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+            transition: 0.4s;
+        }
+        .trail-card:hover {
+            transform: translateY(-20px) scale(1.05);
+            background: rgba(255,0,255,0.2);
+        }
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: #000;
+        }
     </style>
 </head>
 <body>
-    <header class="hero">
-        <div>
-            <h1>АРСГОРА</h1>
-            <p style="font-size:2.2rem;margin:20px 0;color:#00ff9f;">БЕШЕНЫЙ ГОРНОЛЫЖНЫЙ ДРАЙВ</p>
-            <p style="font-size:1.4rem;max-width:700px;margin:0 auto;">Арсеньев, Приморский край • Скорость • Адреналин • Тайга</p>
-            <div style="margin-top:40px;">
-                <a href="#trails" class="btn">ТРАССЫ</a>
-                <a href="#contact" class="btn" style="border-color:#ff00aa;color:#ff00aa;margin-left:20px;">ЗАБРОНИРОВАТЬ</a>
-            </div>
+    <canvas class="snow" id="snow"></canvas>
+
+    <header>
+        <div class="hero-content">
+            <h1>АРСЕНИЙСКИЙ СНЕЖНЫЙ ДРАЙВ</h1>
+            <p class="subtitle">Горнолыжный курорт • Арсеньев, Приморский край</p>
+            <p style="font-size:1.4rem; margin-bottom:2rem;">Бешеный спуск • Адреналин • Снежный кайф</p>
+            <a href="#trails" class="btn">СМОТРЕТЬ ТРАССЫ</a>
+            <a href="#contact" class="btn">ЗАБРОНИРОВАТЬ</a>
         </div>
     </header>
 
     <section id="trails">
-        <h2 style="font-size:3rem;color:#00ff9f;margin-bottom:40px;">НАШИ БЕШЕНЫЕ ТРАССЫ</h2>
-        <div style="display:flex;justify-content:center;flex-wrap:wrap;">
-            <div class="card"><h3>🔴 ПРО</h3><p>1800м • 450м перепад</p></div>
-            <div class="card"><h3>🔵 СРЕДНЯЯ</h3><p>Для тех, кто уже летает</p></div>
-            <div class="card"><h3>🟢 НОВИЧКИ</h3><p>Учебная трасса</p></div>
+        <h2 class="section-title" style="color:#00ffff;">🔥 НАШИ ТРАССЫ</h2>
+        <div class="trails">
+            <div class="trail-card">
+                <h3>Чёрная Жесть</h3>
+                <p>Сложность: 🔥🔥🔥</p>
+                <p>Длина: 1800м • Перепад: 420м</p>
+            </div>
+            <div class="trail-card">
+                <h3>Красный Драйв</h3>
+                <p>Сложность: 🔥🔥</p>
+                <p>Длина: 1200м • Для продвинутых</p>
+            </div>
+            <div class="trail-card">
+                <h3>Синий Кайф</h3>
+                <p>Сложность: 🔥</p>
+                <p>Для новичков и семей</p>
+            </div>
         </div>
     </section>
 
-    <section style="background:#111;">
-        <h2 style="font-size:3rem;color:#ff00aa;">Что ждёт тебя</h2>
-        <p style="font-size:1.5rem;max-width:800px;margin:30px auto;">Кресельные подъемники • Прокат • Инструкторы • Кафе с панорамой • Сноупарк • Экотропы</p>
+    <section style="background: rgba(0,0,0,0.8);">
+        <h2 class="section-title">🚡 УСЛУГИ</h2>
+        <ul style="max-width:800px; margin:0 auto; font-size:1.3rem; line-height:2.2;">
+            <li>✅ Подъёмники + сноупарк</li>
+            <li>✅ Прокат снаряжения</li>
+            <li>✅ Школа инструкторов</li>
+            <li>✅ Гостиница + баня</li>
+            <li>✅ Рестораны с видом на горы</li>
+            <li>✅ Ночное катание</li>
+        </ul>
     </section>
 
     <section id="contact">
-        <h2 style="font-size:3rem;color:#00ff9f;">ПРИЕЗЖАЙ И ПОЧУВСТВУЙ</h2>
-        <p>г. Арсеньев, ул. Советская, 97</p>
-        <p>+7 (902) 060-50-30</p>
-        <p><a href="https://arsenyev.ski" target="_blank" style="color:#ff00aa;">arsenyev.ski</a></p>
+        <h2 class="section-title" style="color:#ff00ff;">📍 КОНТАКТЫ</h2>
+        <p style="text-align:center; font-size:1.5rem;">
+            Арсеньев, Приморский край<br>
+            Тел: +7 (423) 123-45-67<br>
+            Instagram: @arseniy_ski<br><br>
+            <strong>ЖДЁМ ТЕБЯ НА СКЛОНЕ!</strong>
+        </p>
     </section>
 
     <footer>
-        <p>© 2026 АРСГОРА • Сайт сделан с бешеной энергией</p>
+        <p>&copy; 2026 Арсенийский Снежный Драйв • Бешеный сайт от Grok</p>
     </footer>
 
     <script>
-        setInterval(()=>{const s=document.createElement('div');s.textContent='❄️';s.style.position='fixed';s.style.left=Math.random()*100+'vw';s.style.fontSize='20px';s.style.opacity=0.8;s.style.zIndex=999;document.body.appendChild(s);let y=0;const i=setInterval(()=>{y+=5;s.style.top=y+'px';if(y>window.innerHeight){clearInterval(i);s.remove();}},30);},120);
+        // Падающий снег
+        const canvas = document.getElementById('snow');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+
+        let snowflakes = [];
+        class Snowflake {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 5 + 2;
+                this.speed = Math.random() * 3 + 1;
+                this.wind = Math.random() * 2 - 1;
+            }
+            update() {
+                this.y += this.speed;
+                this.x += this.wind;
+                if (this.y > canvas.height) this.y = 0;
+            }
+            draw() {
+                ctx.fillStyle = 'white';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        for (let i = 0; i < 150; i++) snowflakes.push(new Snowflake());
+
+        function animate() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            snowflakes.forEach(s => {
+                s.update();
+                s.draw();
+            });
+            requestAnimationFrame(animate);
+        }
+        animate();
+
+        window.addEventListener('resize', () => {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        });
     </script>
 </body>
 </html>
