@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>АРСГОРА | Бешеный драйв Арсеньев</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Impact:wght@400;700&family=Roboto:wght@400;700&display=swap');
+        body{font-family:'Roboto',sans-serif;background:#0a0a0a;color:#fff;margin:0;overflow-x:hidden;}
+        .hero{height:100vh;background:linear-gradient(rgba(0,0,0,0.7),rgba(0,0,0,0.9)),url('https://picsum.photos/id/1015/1920/1080') center/cover;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;}
+        h1{font-family:'Impact',sans-serif;font-size:5.5rem;text-transform:uppercase;letter-spacing:4px;background:linear-gradient(90deg,#00ff9f,#ff00aa);-webkit-background-clip:text;-webkit-text-fill-color:transparent;animation:glow 1.5s infinite alternate;}
+        @keyframes glow{from{text-shadow:0 0 20px #00ff9f;}to{text-shadow:0 0 50px #ff00aa,0 0 80px #00ff9f;}}
+        .btn{padding:18px 50px;font-size:1.6rem;border:4px solid #00ff9f;color:#00ff9f;text-decoration:none;border-radius:50px;transition:.3s;font-weight:bold;}
+        .btn:hover{background:#00ff9f;color:#000;transform:scale(1.15);}
+        section{padding:80px 20px;text-align:center;}
+        .card{background:rgba(255,255,255,0.08);border:3px solid #ff00aa;border-radius:15px;padding:25px;margin:15px;display:inline-block;width:300px;}
+        footer{background:#000;padding:40px;}
+    </style>
+</head>
+<body>
+    <header class="hero">
+        <div>
+            <h1>АРСГОРА</h1>
+            <p style="font-size:2.2rem;margin:20px 0;color:#00ff9f;">БЕШЕНЫЙ ГОРНОЛЫЖНЫЙ ДРАЙВ</p>
+            <p style="font-size:1.4rem;max-width:700px;margin:0 auto;">Арсеньев, Приморский край • Скорость • Адреналин • Тайга</p>
+            <div style="margin-top:40px;">
+                <a href="#trails" class="btn">ТРАССЫ</a>
+                <a href="#contact" class="btn" style="border-color:#ff00aa;color:#ff00aa;margin-left:20px;">ЗАБРОНИРОВАТЬ</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="trails">
+        <h2 style="font-size:3rem;color:#00ff9f;margin-bottom:40px;">НАШИ БЕШЕНЫЕ ТРАССЫ</h2>
+        <div style="display:flex;justify-content:center;flex-wrap:wrap;">
+            <div class="card"><h3>🔴 ПРО</h3><p>1800м • 450м перепад</p></div>
+            <div class="card"><h3>🔵 СРЕДНЯЯ</h3><p>Для тех, кто уже летает</p></div>
+            <div class="card"><h3>🟢 НОВИЧКИ</h3><p>Учебная трасса</p></div>
+        </div>
+    </section>
+
+    <section style="background:#111;">
+        <h2 style="font-size:3rem;color:#ff00aa;">Что ждёт тебя</h2>
+        <p style="font-size:1.5rem;max-width:800px;margin:30px auto;">Кресельные подъемники • Прокат • Инструкторы • Кафе с панорамой • Сноупарк • Экотропы</p>
+    </section>
+
+    <section id="contact">
+        <h2 style="font-size:3rem;color:#00ff9f;">ПРИЕЗЖАЙ И ПОЧУВСТВУЙ</h2>
+        <p>г. Арсеньев, ул. Советская, 97</p>
+        <p>+7 (902) 060-50-30</p>
+        <p><a href="https://arsenyev.ski" target="_blank" style="color:#ff00aa;">arsenyev.ski</a></p>
+    </section>
+
+    <footer>
+        <p>© 2026 АРСГОРА • Сайт сделан с бешеной энергией</p>
+    </footer>
+
+    <script>
+        setInterval(()=>{const s=document.createElement('div');s.textContent='❄️';s.style.position='fixed';s.style.left=Math.random()*100+'vw';s.style.fontSize='20px';s.style.opacity=0.8;s.style.zIndex=999;document.body.appendChild(s);let y=0;const i=setInterval(()=>{y+=5;s.style.top=y+'px';if(y>window.innerHeight){clearInterval(i);s.remove();}},30);},120);
+    </script>
+</body>
+</html>
